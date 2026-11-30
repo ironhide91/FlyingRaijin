@@ -1,4 +1,4 @@
-﻿using Akka.TestKit.Xunit2;
+﻿using Akka.TestKit.Xunit;
 using FluentAssertions;
 using FlyingRaijin.Engine.Messages.Peer;
 using FlyingRaijin.Engine.Wire;

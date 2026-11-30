@@ -1,5 +1,5 @@
 ﻿using Akka.Actor;
-using Akka.TestKit.Xunit2;
+using Akka.TestKit.Xunit;
 using FluentAssertions;
 using FlyingRaijin.Controller.Actors;
 using FlyingRaijin.Messages;
