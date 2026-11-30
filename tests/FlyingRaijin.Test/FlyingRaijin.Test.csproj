@@ -41,9 +41,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FlyingRaijin.Controller\FlyingRaijin.Controller.csproj" />
-    <ProjectReference Include="..\FlyingRaijin.Engine\FlyingRaijin.Engine.csproj" />
-    <ProjectReference Include="..\FlyingRaijin.Messages\FlyingRaijin.Messages.csproj" />
+    <ProjectReference Include="..\..\src\FlyingRaijin.Controller\FlyingRaijin.Controller.csproj" />
+    <ProjectReference Include="..\..\src\FlyingRaijin.Engine\FlyingRaijin.Engine.csproj" />
+    <ProjectReference Include="..\..\src\FlyingRaijin.Messages\FlyingRaijin.Messages.csproj" />
   </ItemGroup>
 
   <ItemGroup>

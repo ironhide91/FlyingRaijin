@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29306.81
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Test", "FlyingRaijin.Test\FlyingRaijin.Test.csproj", "{11D84268-B44E-437C-8099-26780807E07F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Test", "..\tests\FlyingRaijin.Test\FlyingRaijin.Test.csproj", "{11D84268-B44E-437C-8099-26780807E07F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Engine", "FlyingRaijin.Engine\FlyingRaijin.Engine.csproj", "{C901F3DF-DFFD-4007-82F1-7418FCAAA4E7}"
 	ProjectSection(ProjectDependencies) = postProject
