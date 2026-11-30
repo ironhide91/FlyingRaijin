@@ -3,25 +3,25 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29306.81
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Test", "..\tests\FlyingRaijin.Test\FlyingRaijin.Test.csproj", "{11D84268-B44E-437C-8099-26780807E07F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Test", "tests\FlyingRaijin.Test\FlyingRaijin.Test.csproj", "{11D84268-B44E-437C-8099-26780807E07F}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Engine", "FlyingRaijin.Engine\FlyingRaijin.Engine.csproj", "{C901F3DF-DFFD-4007-82F1-7418FCAAA4E7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Engine", "src\FlyingRaijin.Engine\FlyingRaijin.Engine.csproj", "{C901F3DF-DFFD-4007-82F1-7418FCAAA4E7}"
 	ProjectSection(ProjectDependencies) = postProject
 		{2B53467C-3EFC-486E-B343-3F8B2321FF50} = {2B53467C-3EFC-486E-B343-3F8B2321FF50}
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Controller", "FlyingRaijin.Controller\FlyingRaijin.Controller.csproj", "{C3333F7B-E574-442D-88A4-0880D17E9958}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Controller", "src\FlyingRaijin.Controller\FlyingRaijin.Controller.csproj", "{C3333F7B-E574-442D-88A4-0880D17E9958}"
 	ProjectSection(ProjectDependencies) = postProject
 		{2B53467C-3EFC-486E-B343-3F8B2321FF50} = {2B53467C-3EFC-486E-B343-3F8B2321FF50}
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Messages", "FlyingRaijin.Messages\FlyingRaijin.Messages.csproj", "{2B53467C-3EFC-486E-B343-3F8B2321FF50}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Messages", "src\FlyingRaijin.Messages\FlyingRaijin.Messages.csproj", "{2B53467C-3EFC-486E-B343-3F8B2321FF50}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Service", "FlyingRaijin.Service\FlyingRaijin.Service.csproj", "{CF99969B-0E18-4D50-A87D-B2828C2B55BB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FlyingRaijin.Service", "src\FlyingRaijin.Service\FlyingRaijin.Service.csproj", "{CF99969B-0E18-4D50-A87D-B2828C2B55BB}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Clients", "Clients", "{01623741-BC82-4C72-9F97-9858EF03B711}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlyingRaijin.ConsoleClient", "FlyingRaijin.ConsoleClient\FlyingRaijin.ConsoleClient.csproj", "{32632B8D-ECAD-4875-AB88-B7EF854C2819}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlyingRaijin.ConsoleClient", "src\FlyingRaijin.ConsoleClient\FlyingRaijin.ConsoleClient.csproj", "{32632B8D-ECAD-4875-AB88-B7EF854C2819}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
