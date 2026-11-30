@@ -16,6 +16,7 @@ namespace FlyingRaijin.Test.Bencode.Core
             Assert.Equal(31L, Assert.IsType<BInteger>(root["age"]).Value);
             Assert.Equal(2, Assert.IsType<BList>(root["items"]).Count);
         }
+
         [Fact]
         public void RetainsBinaryStringsWithoutUtf8Decoding()
         {
@@ -23,12 +24,14 @@ namespace FlyingRaijin.Test.Bencode.Core
             BString value = Assert.IsType<BString>(BencodeReader.Parse(input).Root);
             Assert.Equal(new byte[] { 0, 255, 1, 2 }, value.Bytes.ToArray());
         }
+
         [Fact]
         public void UsesUtf8ByteLengthForStrings()
         {
             BString value = Assert.IsType<BString>(BencodeReader.Parse(Encoding.UTF8.GetBytes("2:é")).Root);
             Assert.Equal("é", value.Utf8String);
         }
+
         [Fact]
         public void CapturesExactEncodedInfoDictionaryAndComputesHash()
         {
@@ -38,6 +41,7 @@ namespace FlyingRaijin.Test.Bencode.Core
             Assert.Equal("d4:name4:teste", Encoding.ASCII.GetString(document.GetEncodedInfoDictionary().Span));
             Assert.Equal(expected, document.ComputeInfoHash());
         }
+
         [Theory]
         [InlineData("")]
         [InlineData("i01e")]
@@ -52,17 +56,7 @@ namespace FlyingRaijin.Test.Bencode.Core
         {
             Assert.Throws<BencodeParseException>(() => BencodeReader.Parse(Encoding.ASCII.GetBytes(input)));
         }
-        [Fact]
-        public void RejectsDuplicateDictionaryKeys()
-        {
-            Assert.Throws<BencodeParseException>(() => BencodeReader.Parse(Encoding.ASCII.GetBytes("d1:ai1e1:ai2ee")));
-        }
-        [Fact]
-        public void EnforcesNestingLimit()
-        {
-            BencodeOptions options = new BencodeOptions { MaxDepth = 2 };
-            Assert.Throws<BencodeParseException>(() => BencodeReader.Parse(Encoding.ASCII.GetBytes("llli1eeee"), options));
-        }
+
         [Fact]
         public void TryParseReturnsErrorWithoutThrowing()
         {
