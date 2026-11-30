@@ -13,7 +13,7 @@ namespace FlyingRaijin.Test.Bencode.Core
             BencodeDocument document = BencodeReader.Parse(Encoding.ASCII.GetBytes("d4:name5:Alice4:agei31e5:itemsli1e3:twoee"));
             BDictionary root = Assert.IsType<BDictionary>(document.Root);
             Assert.Equal("Alice", Assert.IsType<BString>(root["name"]).Utf8String);
-            Assert.Equal(31, Assert.IsType<BInteger>(root["age"]).Value);
+            Assert.Equal(31L, Assert.IsType<BInteger>(root["age"]).Value);
             Assert.Equal(2, Assert.IsType<BList>(root["items"]).Count);
         }
         [Fact]

@@ -78,7 +78,12 @@ namespace FlyingRaijin.Bencode
                     byte digit = _data[Position];
                     if (digit < (byte)'0' || digit > (byte)'9') { throw Error("Invalid string length"); }
                     if (Position == start + 1 && _data[start] == (byte)'0') { throw new BencodeParseException("Non-canonical string length", start); }
-                    length = (length * 10) + digit - (byte)'0';
+                    int numericDigit = digit - (byte)'0';
+                    if (length > (long.MaxValue - numericDigit) / 10)
+                    {
+                        throw new BencodeParseException("String length is outside the supported range", start);
+                    }
+                    length = (length * 10) + numericDigit;
                     if (length > _options.MaxStringLength || length > int.MaxValue)
                     {
                         throw new BencodeParseException("String length exceeds configured limit", start);
@@ -123,7 +128,7 @@ namespace FlyingRaijin.Bencode
                     bool infoKey = key.Bytes.Span.SequenceEqual("info"u8);
                     int valueStart = Position;
                     BValue value = ParseValue(depth + 1);
-                    if (infoKey && value is BDictionary && InfoOffset < 0)
+                    if (depth == 0 && infoKey && value is BDictionary && InfoOffset < 0)
                     {
                         InfoOffset = valueStart;
                         InfoLength = Position - valueStart;
