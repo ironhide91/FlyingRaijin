@@ -20,7 +20,9 @@ public sealed class BDictionary : BValue, IReadOnlyCollection<KeyValuePair<BStri
     public bool TryGetValue(string key, out BValue value)
     {
         if (key == null) { throw new ArgumentNullException(nameof(key)); }
-        byte[] bytes = Encoding.UTF8.GetBytes(key);
+        int maxBytes = Encoding.UTF8.GetMaxByteCount(key.Length);
+        Span<byte> buffer = maxBytes <= 256 ? stackalloc byte[maxBytes] : new byte[maxBytes];
+        ReadOnlySpan<byte> bytes = buffer.Slice(0, Encoding.UTF8.GetBytes(key, buffer));
         for (int i = 0; i < _entries.Count; i++)
         {
             if (_entries[i].Key.Bytes.Span.SequenceEqual(bytes))

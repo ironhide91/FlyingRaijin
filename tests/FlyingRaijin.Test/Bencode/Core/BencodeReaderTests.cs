@@ -66,4 +66,35 @@ public class BencodeReaderTests
         Assert.NotNull(error);
         Assert.True(error.Offset >= 0);
     }
+
+    [Fact]
+    public void RejectsNestingBeyondMaxDepth()
+    {
+        byte[] tooDeep = new byte[(BencodeReader.MaxDepth + 1) * 2];
+        Array.Fill(tooDeep, (byte)'l', 0, BencodeReader.MaxDepth + 1);
+        Array.Fill(tooDeep, (byte)'e', BencodeReader.MaxDepth + 1, BencodeReader.MaxDepth + 1);
+
+        Assert.Throws<BencodeParseException>(() => BencodeReader.Parse(tooDeep));
+    }
+
+    [Fact]
+    public void AcceptsNestingAtMaxDepth()
+    {
+        byte[] atLimit = new byte[BencodeReader.MaxDepth * 2];
+        Array.Fill(atLimit, (byte)'l', 0, BencodeReader.MaxDepth);
+        Array.Fill(atLimit, (byte)'e', BencodeReader.MaxDepth, BencodeReader.MaxDepth);
+
+        Assert.IsType<BList>(BencodeReader.Parse(atLimit).Root);
+    }
+
+    [Fact]
+    public void DictionaryLookupHandlesLongAndMissingKeys()
+    {
+        string longKey = new string('k', 300);
+        BDictionary root = Assert.IsType<BDictionary>(
+            BencodeReader.Parse(Encoding.ASCII.GetBytes($"d300:{longKey}i7ee")).Root);
+
+        Assert.Equal(7L, Assert.IsType<BInteger>(root[longKey]).Value);
+        Assert.False(root.TryGetValue("missing", out _));
+    }
 }

@@ -5,6 +5,9 @@ namespace FlyingRaijin.Bencode;
 
 public static class BencodeReader
 {
+    /// <summary>Maximum list/dictionary nesting; guards against stack overflow on hostile input.</summary>
+    public const int MaxDepth = 128;
+
     public static BencodeDocument Parse(ReadOnlyMemory<byte> data)
     {
         if (data.Length == 0) { throw new BencodeParseException("Input is empty", 0); }
@@ -43,6 +46,7 @@ public static class BencodeReader
         public int Position { get; private set; }
         public int InfoOffset { get; private set; } = -1;
         public int InfoLength { get; private set; }
+        private int _depth;
 
         public BValue ParseValue()
         {
@@ -104,7 +108,7 @@ public static class BencodeReader
 
         private BList ParseList()
         {
-            Position++;
+            EnterContainer();
             List<BValue> items = new List<BValue>();
             while (true)
             {
@@ -112,6 +116,7 @@ public static class BencodeReader
                 if (_data[Position] == (byte)'e')
                 {
                     Position++;
+                    _depth--;
                     return new BList(items);
                 }
                 items.Add(ParseValue());
@@ -120,7 +125,7 @@ public static class BencodeReader
 
         private BDictionary ParseDictionary()
         {
-            Position++;
+            EnterContainer();
             List<KeyValuePair<BString, BValue>> entries = new List<KeyValuePair<BString, BValue>>();
             while (true)
             {
@@ -128,6 +133,7 @@ public static class BencodeReader
                 if (_data[Position] == (byte)'e')
                 {
                     Position++;
+                    _depth--;
                     return new BDictionary(entries);
                 }
                 if (_data[Position] < (byte)'0' || _data[Position] > (byte)'9') { throw Error("Dictionary key must be a byte string"); }
@@ -142,6 +148,14 @@ public static class BencodeReader
                 }
                 entries.Add(new KeyValuePair<BString, BValue>(key, value));
             }
+        }
+
+        // Consumes the opening 'l' or 'd' and tracks nesting depth.
+        private void EnterContainer()
+        {
+            if (_depth >= MaxDepth) { throw Error("Nesting is too deep"); }
+            _depth++;
+            Position++;
         }
 
         private BencodeParseException Error(string message)
