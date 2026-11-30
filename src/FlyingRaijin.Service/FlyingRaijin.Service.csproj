@@ -2,12 +2,11 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net7.0</TargetFramework>
     <StartupObject>FlyingRaijin.Service.Program</StartupObject>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Topshelf" Version="4.3.0" />
+    <PackageReference Include="Topshelf" />
   </ItemGroup>
 
   <ItemGroup>
