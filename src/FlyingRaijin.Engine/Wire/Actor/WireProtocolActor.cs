@@ -1,7 +1,6 @@
 ﻿using Akka.Actor;
 using System;
 using System.Buffers;
-using System.Collections.Generic;
 using System.IO.Pipelines;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
@@ -25,15 +24,6 @@ namespace FlyingRaijin.Engine.Wire
             Receive<HandshakeInitiated>(_ => OnHandshakeInitiated());
             Receive<MonitorPipeForData>(_ => OnMonitorPipeForData());
         }
-
-        private readonly ReadOnlyMemory<byte> handshake;
-        private readonly PipeReader pipeReader;
-        IRequestPieceBlock pieceBlock;
-        private readonly ChannelWriter<IMessage> channelWriterMessage;
-
-        private HandshakeStatus handshakeStatus;
-        private MessageId currentMessageId;
-        private int pendingMessageLength;
 
         public ITimerScheduler Timers { get; set; }
 
@@ -79,6 +69,7 @@ namespace FlyingRaijin.Engine.Wire
             ReadPipe();
         }
 
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private void ReadPipe()
         {
             if (!pipeReader.TryRead(out ReadResult result))
@@ -218,21 +209,24 @@ namespace FlyingRaijin.Engine.Wire
             }
 
             pipeReader.AdvanceTo(seqReader.Position);
-        }       
+        }
+
+        private readonly ReadOnlyMemory<byte> handshake;
+        private readonly PipeReader pipeReader;
+        IRequestPieceBlock pieceBlock;
+        private readonly ChannelWriter<IMessage> channelWriterMessage;
+
+        private HandshakeStatus handshakeStatus;
+        private MessageId currentMessageId;
+        private int pendingMessageLength;
     }
 
     internal class WireProtocolActorBuilder :
-        ActorBuilderBase<
-            ReadOnlyMemory<byte>,
-            PipeReader,
-            IReadOnlyDictionary<int, PieceBlock>,
-            ChannelWriter<IMessage>>
+        ActorBuilderBase<ReadOnlyMemory<byte>, PipeReader, IRequestPieceBlock, ChannelWriter<IMessage>>
     {
-        private readonly Props ctor;
-
         internal WireProtocolActorBuilder()
         {
-            //ctor = Props.Create(() => new WireProtocolActor(Value1, Value2, Value3, Value4));
+            ctor = Props.Create(() => new WireProtocolActor(Value1, Value2, Value3, Value4));
         }
     }
 }

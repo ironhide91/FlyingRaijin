@@ -12,7 +12,7 @@ namespace FlyingRaijin.Engine.Wire
     {
         internal TcpActorBuilder() : base()
         {
-            //Ctor = Props.Create(() => new TcpActor(Value1, Value2));
+            ctor = Props.Create(() => new TcpActor(Value1, Value2));
         }
 
         //internal override Props Build()
@@ -31,9 +31,9 @@ namespace FlyingRaijin.Engine.Wire
         //}
     }
 
-    internal class TcpActor1 : ReceiveActor
+    internal class TcpActor : ReceiveActor
     {
-        public TcpActor1(DnsEndPoint endPoint, PipeWriter pipeWriter)
+        public TcpActor(DnsEndPoint endPoint, PipeWriter pipeWriter)
         {
             this.endPoint = endPoint;
             this.pipeWriter = pipeWriter;

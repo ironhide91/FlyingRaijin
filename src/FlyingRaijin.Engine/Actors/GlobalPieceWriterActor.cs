@@ -1,10 +1,8 @@
 ﻿using Akka.Actor;
 using FlyingRaijin.Engine.Messages;
-using FlyingRaijin.Engine.Torrent;
 using FlyingRaijin.Engine.Wire;
 using Microsoft.Win32.SafeHandles;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Threading.Channels;
 using System.Timers;
@@ -26,12 +24,7 @@ namespace FlyingRaijin.Engine
             timer.Elapsed += Timer_Elapsed;
             
             Receive<StartPieceWriterThread>(_ => OnStartPieceWriterThread());
-            Receive<FileCreated>(message => OnFileCreated(message));
-        }        
-
-        private const long MaxBytesToWrite = 512000L;
-        private readonly ChannelReader<CompletePiece> channelReaderPiece;
-        private readonly Timer timer;
+        }
 
         private void OnStartPieceWriterThread()
         {
@@ -41,16 +34,11 @@ namespace FlyingRaijin.Engine
             timer.Start();
         }
 
-        private void OnFileCreated(FileCreated message)
-        {
-            //FileManager.Add(message.InfoHash, message.File, message.FileHandle);
-        }
-
         private void Timer_Elapsed(object sender, ElapsedEventArgs e)
         {
             long maxBytesWritten = 0;
 
-            while ((maxBytesWritten <= MaxBytesToWrite) && channelReaderPiece.TryRead(out CompletePiece piece))
+            while ((maxBytesWritten <= MaxBytesPerWrite) && channelReaderPiece.TryRead(out CompletePiece piece))
             {
                 var writeInfos = PieceFileHelper.GetWriteInfo(piece);
 
@@ -80,6 +68,10 @@ namespace FlyingRaijin.Engine
                     }
                 }                
             }
-        }        
+        }
+
+        private const long MaxBytesPerWrite = 512000L;
+        private readonly ChannelReader<CompletePiece> channelReaderPiece;
+        private readonly Timer timer;
     }
 }
