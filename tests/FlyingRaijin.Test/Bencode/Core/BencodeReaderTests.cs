@@ -43,7 +43,6 @@ namespace FlyingRaijin.Test.Bencode.Core
         [InlineData("i01e")]
         [InlineData("i-0e")]
         [InlineData("i1")]
-        [InlineData("1:x")]
         [InlineData("d1:ae")]
         [InlineData("d1:ai1e")]
         [InlineData("li1e")]
