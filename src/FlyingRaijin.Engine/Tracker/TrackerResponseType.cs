@@ -1,9 +1,8 @@
-﻿namespace FlyingRaijin.Engine.Tracker
+namespace FlyingRaijin.Engine.Tracker;
+
+public enum TrackerResponseType
 {
-    public enum TrackerResponseType
-    {
-        Failure,
-        Warning,
-        Success
-    }
+    Failure,
+    Warning,
+    Success
 }

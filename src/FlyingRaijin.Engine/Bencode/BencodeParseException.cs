@@ -1,12 +1,11 @@
 using System;
-namespace FlyingRaijin.Bencode
+namespace FlyingRaijin.Bencode;
+
+public sealed class BencodeParseException : FormatException
 {
-    public sealed class BencodeParseException : FormatException
+    public BencodeParseException(string message, int offset) : base(message + " (offset " + offset + ").")
     {
-        public BencodeParseException(string message, int offset) : base(message + " (offset " + offset + ").")
-        {
-            Offset = offset;
-        }
-        public int Offset { get; }
+        Offset = offset;
     }
+    public int Offset { get; }
 }

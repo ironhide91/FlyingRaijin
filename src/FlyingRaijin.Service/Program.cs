@@ -1,21 +1,20 @@
 ﻿using FlyingRaijin.Engine;
 using Topshelf;
 
-namespace FlyingRaijin.Service
+namespace FlyingRaijin.Service;
+
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
+        HostFactory.Run(hostConfig =>
         {
-            HostFactory.Run(hostConfig =>
+            hostConfig.Service<TheEngine>(serviceConfig =>
             {
-                hostConfig.Service<TheEngine>(serviceConfig =>
-                {
-                    serviceConfig.ConstructUsing(() => TheEngine.Instance);
-                    serviceConfig.WhenStarted(engine => engine.Start());
-                    serviceConfig.WhenStopped(engine => engine.Stop());
-                });
+                serviceConfig.ConstructUsing(() => TheEngine.Instance);
+                serviceConfig.WhenStarted(engine => engine.Start());
+                serviceConfig.WhenStopped(engine => engine.Stop());
             });
-        }
+        });
     }
-} 
+}

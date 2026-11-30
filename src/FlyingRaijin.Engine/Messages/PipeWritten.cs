@@ -1,7 +1,6 @@
-﻿namespace FlyingRaijin.Engine.Messages
-{
-    public sealed class PipeWritten
-    {
+namespace FlyingRaijin.Engine.Messages;
 
-    }
+public sealed class PipeWritten
+{
+
 }

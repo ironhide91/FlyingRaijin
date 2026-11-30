@@ -1,9 +1,8 @@
 ﻿using System;
 
-namespace FlyingRaijin.Engine.Messages
-{
-    public class AnnounceCommand
-    {
+namespace FlyingRaijin.Engine.Messages;
 
-    }
+public class AnnounceCommand
+{
+
 }

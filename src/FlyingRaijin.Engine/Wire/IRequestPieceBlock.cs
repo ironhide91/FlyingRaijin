@@ -1,7 +1,6 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal interface IRequestPieceBlock
 {
-    internal interface IRequestPieceBlock
-    {
-        void Request(int index, out PieceBlock block);
-    }
+    void Request(int index, out PieceBlock block);
 }

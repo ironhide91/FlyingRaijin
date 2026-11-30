@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Messages
-{
-    public class HttpGetCommand
-    {
-        public readonly string Url;
+namespace FlyingRaijin.Engine.Messages;
 
-        public HttpGetCommand(string url)
-        {
-            Url = url;
-        }
+public class HttpGetCommand
+{
+    public readonly string Url;
+
+    public HttpGetCommand(string url)
+    {
+        Url = url;
     }
 }

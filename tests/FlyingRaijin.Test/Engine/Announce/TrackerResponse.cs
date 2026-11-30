@@ -5,67 +5,66 @@ using System.Text;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace FlyingRaijin.Test.Engine.Announce
+namespace FlyingRaijin.Test.Engine.Announce;
+
+public class TrackerResponse
 {
-    public class TrackerResponse
+    [Fact]
+    public void Reason()
     {
-        [Fact]
-        public void Reason()
-        {
-            //var url = new TrackerRequestBuilder(announceUrl)
-            //    .WithIP("255.255.255.255")
-            //    .Build();
+        //var url = new TrackerRequestBuilder(announceUrl)
+        //    .WithIP("255.255.255.255")
+        //    .Build();
 
-            //url.Should().NotBeNullOrEmpty();
-            //url.Should().Be($"https://torrent.ubuntu.com/announce?ip=255.255.255.255&");
-        }
+        //url.Should().NotBeNullOrEmpty();
+        //url.Should().Be($"https://torrent.ubuntu.com/announce?ip=255.255.255.255&");
+    }
 
-        [Fact]
-        public void Warning()
-        {
+    [Fact]
+    public void Warning()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void Interval()
-        {
+    [Fact]
+    public void Interval()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void MinInterval()
-        {
+    [Fact]
+    public void MinInterval()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void Complete()
-        {
+    [Fact]
+    public void Complete()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void InComplete()
-        {
+    [Fact]
+    public void InComplete()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void TrackerId()
-        {
+    [Fact]
+    public void TrackerId()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void Peers()
-        {
+    [Fact]
+    public void Peers()
+    {
 
-        }
+    }
 
-        [Fact]
-        public void ResponseType()
-        {
+    [Fact]
+    public void ResponseType()
+    {
 
-        }
     }
 }

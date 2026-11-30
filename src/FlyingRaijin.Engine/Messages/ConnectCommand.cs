@@ -1,10 +1,9 @@
-﻿namespace FlyingRaijin.Engine.Messages
-{
-    public class ConnectCommand
-    {
-        public ConnectCommand()
-        {
+namespace FlyingRaijin.Engine.Messages;
 
-        }
+public class ConnectCommand
+{
+    public ConnectCommand()
+    {
+
     }
 }

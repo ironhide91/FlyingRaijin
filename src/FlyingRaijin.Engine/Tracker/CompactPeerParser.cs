@@ -3,60 +3,59 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Net;
 
-namespace FlyingRaijin.Engine.Tracker
+namespace FlyingRaijin.Engine.Tracker;
+
+public static class CompactPeerParser
 {
-    public static class CompactPeerParser
+    private const int length = 6;
+
+    public static bool TryParsePeers(ReadOnlySpan<byte> data, out IList<DnsEndPoint> peers)
     {
-        private const int length = 6;
+        peers = default;
 
-        public static bool TryParsePeers(ReadOnlySpan<byte> data, out IList<DnsEndPoint> peers)
+        if (data == null || ((data.Length % 6) != 0))
+            return false;
+
+        peers = new List<DnsEndPoint>(data.Length/6);
+
+        int index = 0;
+
+        while (index < data.Length)
         {
-            peers = default;
+            DnsEndPoint peer;
 
-            if (data == null || ((data.Length % 6) != 0))
-                return false;
-
-            peers = new List<DnsEndPoint>(data.Length/6);
-
-            int index = 0;
-
-            while (index < data.Length)
+            if (TryParsePeer(data.Slice(index, length), out peer))
             {
-                DnsEndPoint peer;
-
-                if (TryParsePeer(data.Slice(index, length), out peer))
-                {
-                    peers.Add(peer);
-                }
-
-                index += 6;
+                peers.Add(peer);
             }
 
-            return true;
+            index += 6;
         }
 
-        private static bool TryParsePeer(ReadOnlySpan<byte> data, out DnsEndPoint peer)
-        {
-            peer = default;
+        return true;
+    }
 
-            if (data == null || data.Length != length)
-                return false;            
+    private static bool TryParsePeer(ReadOnlySpan<byte> data, out DnsEndPoint peer)
+    {
+        peer = default;
 
-            // First 4 bytes represent the IP Address.
-            var ip = new IPAddress(data.Slice(0, 4));
+        if (data == null || data.Length != length)
+            return false;            
 
-            // Last 2 bytes represent the Port in Big Endian.
-            var portData = data.Slice(4, 2).ToArray().AsSpan();
-            portData.Reverse();
-            var port = BitConverter.ToUInt16(portData);
+        // First 4 bytes represent the IP Address.
+        var ip = new IPAddress(data.Slice(0, 4));
 
-            peer = new DnsEndPoint(ip.ToString(), port);
+        // Last 2 bytes represent the Port in Big Endian.
+        var portData = data.Slice(4, 2).ToArray().AsSpan();
+        portData.Reverse();
+        var port = BitConverter.ToUInt16(portData);
 
-            //var buffer = data.Slice(4).ToArray();
-            //Array.Reverse(buffer);
-            //var temp = BitConverter.ToUInt16(buffer.AsSpan());
+        peer = new DnsEndPoint(ip.ToString(), port);
 
-            return true;
-        }
+        //var buffer = data.Slice(4).ToArray();
+        //Array.Reverse(buffer);
+        //var temp = BitConverter.ToUInt16(buffer.AsSpan());
+
+        return true;
     }
 }

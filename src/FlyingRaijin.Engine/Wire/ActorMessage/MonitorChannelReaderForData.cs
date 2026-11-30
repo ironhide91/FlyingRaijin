@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal class MonitorChannelReaderForData
 {
-    internal class MonitorChannelReaderForData
+    internal static readonly MonitorChannelReaderForData Instance = new MonitorChannelReaderForData();
+
+    private MonitorChannelReaderForData()
     {
-        internal static readonly MonitorChannelReaderForData Instance = new MonitorChannelReaderForData();
 
-        private MonitorChannelReaderForData()
-        {
-
-        }
     }
 }

@@ -6,23 +6,22 @@ using FlyingRaijin.Messages;
 using System;
 using Xunit;
 
-namespace FlyingRaijin.Test.ControllerActors
+namespace FlyingRaijin.Test.ControllerActors;
+
+public class ControllerTest : TestKit
 {
-    public class ControllerTest : TestKit
+    [Fact]
+    public void NewTorrentRequest()
     {
-        [Fact]
-        public void NewTorrentRequest()
-        {
-            var message = new NewTorrentCommand("test");
-            var subject = Sys.ActorOf<NewTorrentClientActor>();
+        var message = new NewTorrentCommand("test");
+        var subject = Sys.ActorOf<NewTorrentClientActor>();
 
-            var probe = CreateTestProbe();
-            subject.Tell(message);
+        var probe = CreateTestProbe();
+        subject.Tell(message);
 
-            var result = ExpectMsg<NewTorrentCommand>(TimeSpan.FromSeconds(1));
-            result.Should().NotBeNull();
-            result.FilePath.Should().NotBeNull();
-            result.FilePath.Should().BeEquivalentTo(message.FilePath);
-        }
+        var result = ExpectMsg<NewTorrentCommand>(TimeSpan.FromSeconds(1));
+        result.Should().NotBeNull();
+        result.FilePath.Should().NotBeNull();
+        result.FilePath.Should().BeEquivalentTo(message.FilePath);
     }
 }

@@ -1,27 +1,26 @@
 ﻿using System;
 using System.Buffers;
 
-namespace FlyingRaijin.Engine
+namespace FlyingRaijin.Engine;
+
+internal abstract class ByteBufferManager
 {
-    internal abstract class ByteBufferManager
+    public ByteBufferManager()
     {
-        public ByteBufferManager()
-        {
 
-        }
+    }
 
-        protected IMemoryOwner<byte> buffer;
+    protected IMemoryOwner<byte> buffer;
 
-        internal ReadOnlyMemory<byte> Buffer { get { return buffer.Memory; } }
+    internal ReadOnlyMemory<byte> Buffer { get { return buffer.Memory; } }
 
-        internal void InitializeBuffer(int bufferSize)
-        {
-            buffer = ByteMemoryPool.Rent(bufferSize);
-        }
+    internal void InitializeBuffer(int bufferSize)
+    {
+        buffer = ByteMemoryPool.Rent(bufferSize);
+    }
 
-        internal void ReleaseBuffer()
-        {
-            buffer.Dispose();
-        }
+    internal void ReleaseBuffer()
+    {
+        buffer.Dispose();
     }
 }

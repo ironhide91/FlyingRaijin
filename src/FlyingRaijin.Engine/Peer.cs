@@ -1,21 +1,20 @@
 ﻿using System.Net;
 
-namespace FlyingRaijin.Engine
+namespace FlyingRaijin.Engine;
+
+public class Peer
 {
-    public class Peer
+    public readonly IPAddress IPAddress;
+    public readonly ushort    Port;
+
+    public Peer(IPAddress ipAddress, ushort port)
     {
-        public readonly IPAddress IPAddress;
-        public readonly ushort    Port;
+        IPAddress = ipAddress;
+             Port = port;
+    }
 
-        public Peer(IPAddress ipAddress, ushort port)
-        {
-            IPAddress = ipAddress;
-                 Port = port;
-        }
-
-        public override string ToString()
-        {
-            return IPAddress.ToString() + " - " + Port.ToString();
-        }
+    public override string ToString()
+    {
+        return IPAddress.ToString() + " - " + Port.ToString();
     }
 }

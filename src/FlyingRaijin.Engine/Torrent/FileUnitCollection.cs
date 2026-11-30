@@ -1,26 +1,25 @@
 ﻿using System.Collections.Immutable;
 using System.Linq;
 
-namespace FlyingRaijin.Engine.Torrent
+namespace FlyingRaijin.Engine.Torrent;
+
+internal class FileUnitCollection
 {
-    internal class FileUnitCollection
+    internal static readonly FileUnitCollection Empty =
+        new FileUnitCollection(ImmutableList.CreateRange(Enumerable.Empty<FileUnit>()));
+
+    internal readonly IImmutableList<FileUnit> Collection;
+
+    internal FileUnit this[int index]
     {
-        internal static readonly FileUnitCollection Empty =
-            new FileUnitCollection(ImmutableList.CreateRange(Enumerable.Empty<FileUnit>()));
-
-        internal readonly IImmutableList<FileUnit> Collection;
-
-        internal FileUnit this[int index]
+        get
         {
-            get
-            {
-                return Collection[index];
-            }
+            return Collection[index];
         }
-
-        internal FileUnitCollection(IImmutableList<FileUnit> files)
-        {
-            Collection = files;
-        }     
     }
+
+    internal FileUnitCollection(IImmutableList<FileUnit> files)
+    {
+        Collection = files;
+    }     
 }

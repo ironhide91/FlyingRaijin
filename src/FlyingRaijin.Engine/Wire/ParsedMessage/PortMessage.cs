@@ -1,11 +1,10 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal sealed class PortMessage : IMessage
 {
-    internal sealed class PortMessage : IMessage
-    {
-        public const long MessageLength = 2;
+    public const long MessageLength = 2;
 
-        public MessageId MessageId { get { return MessageId.Port; } }
+    public MessageId MessageId { get { return MessageId.Port; } }
 
-        public ushort Port { get; set; }
-    }
+    public ushort Port { get; set; }
 }

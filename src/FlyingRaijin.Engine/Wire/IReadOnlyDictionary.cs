@@ -1,4 +1,2 @@
-﻿namespace FlyingRaijin.Engine.Wire
-{
+namespace FlyingRaijin.Engine.Wire;
 
-}

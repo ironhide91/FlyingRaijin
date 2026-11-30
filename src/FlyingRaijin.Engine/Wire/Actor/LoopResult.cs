@@ -1,8 +1,7 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+enum LoopResult
 {
-    enum LoopResult
-    {
-        Return,
-        Continue
-    }
+    Return,
+    Continue
 }

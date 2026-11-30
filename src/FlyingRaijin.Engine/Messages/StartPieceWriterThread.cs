@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Messages
+namespace FlyingRaijin.Engine.Messages;
+
+internal class StartPieceWriterThread
 {
-    internal class StartPieceWriterThread
+    internal static readonly StartPieceWriterThread Instance = new StartPieceWriterThread();
+
+    internal StartPieceWriterThread()
     {
-        internal static readonly StartPieceWriterThread Instance = new StartPieceWriterThread();
 
-        internal StartPieceWriterThread()
-        {
-
-        }
     }
 }

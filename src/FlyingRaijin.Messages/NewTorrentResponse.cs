@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Messages
-{
-    public class NewTorrentResponse
-    {
-        public NewTorrentResponse(ulong id)
-        {
-            Id = id;
-        }
+namespace FlyingRaijin.Messages;
 
-        public ulong Id { get; private set; }
+public class NewTorrentResponse
+{
+    public NewTorrentResponse(ulong id)
+    {
+        Id = id;
     }
+
+    public ulong Id { get; private set; }
 }
