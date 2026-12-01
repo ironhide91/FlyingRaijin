@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Messages
-{
-    public class NewTorrentCommand
-    {
-        public NewTorrentCommand(string filePath)
-        {
-            FilePath = filePath;
-        }
+namespace FlyingRaijin.Messages;
 
-        public string FilePath { get; private set; }
+public class NewTorrentCommand
+{
+    public NewTorrentCommand(string filePath)
+    {
+        FilePath = filePath;
     }
+
+    public string FilePath { get; private set; }
 }

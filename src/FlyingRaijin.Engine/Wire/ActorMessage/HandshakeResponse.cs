@@ -1,9 +1,8 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal enum HandshakeResponse
 {
-    internal enum HandshakeResponse
-    {
-        Pending,
-        Failed,
-        Succes
-    }
+    Pending,
+    Failed,
+    Succes
 }

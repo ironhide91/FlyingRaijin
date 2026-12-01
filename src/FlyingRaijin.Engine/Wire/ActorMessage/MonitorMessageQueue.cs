@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal class MonitorMessageQueue
 {
-    internal class MonitorMessageQueue
+    internal static readonly MonitorMessageQueue Instance = new MonitorMessageQueue();
+
+    internal MonitorMessageQueue()
     {
-        internal static readonly MonitorMessageQueue Instance = new MonitorMessageQueue();
 
-        internal MonitorMessageQueue()
-        {
-
-        }
     }
 }

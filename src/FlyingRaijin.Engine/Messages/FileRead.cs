@@ -1,26 +1,25 @@
 using System.Buffers;
 
-namespace FlyingRaijin.Engine.Messages
+namespace FlyingRaijin.Engine.Messages;
+
+internal class FileRead
 {
-    internal class FileRead
+    internal FileRead()
     {
-        internal FileRead()
-        {
 
-        }
+    }
 
-        private IMemoryOwner<byte> buffer;
+    private IMemoryOwner<byte> buffer;
 
-        internal Span<byte> Buffer { get { return buffer.Memory.Span; } }
+    internal Span<byte> Buffer { get { return buffer.Memory.Span; } }
 
-        internal void InitializeBuffer(int bufferSize)
-        {
-            buffer = ByteMemoryPool.Rent(bufferSize);
-        }
+    internal void InitializeBuffer(int bufferSize)
+    {
+        buffer = ByteMemoryPool.Rent(bufferSize);
+    }
 
-        internal void ReleaseBuffer()
-        {
-            buffer.Dispose();
-        }
+    internal void ReleaseBuffer()
+    {
+        buffer.Dispose();
     }
 }

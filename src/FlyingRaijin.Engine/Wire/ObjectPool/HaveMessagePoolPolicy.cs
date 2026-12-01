@@ -1,21 +1,20 @@
 ﻿using Microsoft.Extensions.ObjectPool;
 
-namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal sealed class HaveMessagePoolPolicy : IPooledObjectPolicy<HaveMessage>
 {
-    internal sealed class HaveMessagePoolPolicy : IPooledObjectPolicy<HaveMessage>
+    internal static readonly HaveMessagePoolPolicy Instance = new HaveMessagePoolPolicy();
+
+    public HaveMessage Create()
     {
-        internal static readonly HaveMessagePoolPolicy Instance = new HaveMessagePoolPolicy();
+        return new HaveMessage();
+    }
 
-        public HaveMessage Create()
-        {
-            return new HaveMessage();
-        }
+    public bool Return(HaveMessage obj)
+    {
+        obj.Index = default;
 
-        public bool Return(HaveMessage obj)
-        {
-            obj.Index = default;
-
-            return true;
-        }
+        return true;
     }
 }

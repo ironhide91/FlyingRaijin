@@ -1,41 +1,40 @@
 ﻿using System;
 using System.Globalization;
 
-namespace FlyingRaijin.Engine.Torrent
+namespace FlyingRaijin.Engine.Torrent;
+
+public static class TypeExtensions
 {
-    public static class TypeExtensions
+    private static readonly DateTime epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+
+    public static DateTime FromUnixTime(this long unixTime)
     {
-        private static readonly DateTime epoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        return epoch.AddSeconds(unixTime);
+    }
 
-        public static DateTime FromUnixTime(this long unixTime)
+    public static ReadOnlySpan<byte> HexToByteArray(this string hexString)
+    {            
+        var chars = hexString.AsSpan();
+
+        if ((chars[0] != '0') && (chars[1] != 'x'))
         {
-            return epoch.AddSeconds(unixTime);
+            throw new Exception("");
         }
 
-        public static ReadOnlySpan<byte> HexToByteArray(this string hexString)
-        {            
-            var chars = hexString.AsSpan();
+        int index = 2; 
+        int count = chars.Length / 2;
+        var bytes = new byte[count];
 
-            if ((chars[0] != '0') && (chars[1] != 'x'))
-            {
-                throw new Exception("");
-            }
+        int byteArrayIndex = 0;
 
-            int index = 2; 
-            int count = chars.Length / 2;
-            var bytes = new byte[count];
+        int end = count - 2;
 
-            int byteArrayIndex = 0;
-
-            int end = count - 2;
-
-            while (index <= end)
-            {
-                bytes[byteArrayIndex++] = byte.Parse(chars.Slice(index, 2), NumberStyles.HexNumber);
-                index += 2;
-            }
-
-            return bytes;
+        while (index <= end)
+        {
+            bytes[byteArrayIndex++] = byte.Parse(chars.Slice(index, 2), NumberStyles.HexNumber);
+            index += 2;
         }
+
+        return bytes;
     }
 }

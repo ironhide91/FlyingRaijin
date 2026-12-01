@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Messages.Peer
+namespace FlyingRaijin.Engine.Messages.Peer;
+
+internal sealed class PeerPipeWritten
 {
-    internal sealed class PeerPipeWritten
+    internal static readonly PeerPipeWritten Instance = new PeerPipeWritten();
+
+    private PeerPipeWritten()
     {
-        internal static readonly PeerPipeWritten Instance = new PeerPipeWritten();
 
-        private PeerPipeWritten()
-        {
-
-        }
     }
 }

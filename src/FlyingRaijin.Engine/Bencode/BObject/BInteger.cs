@@ -1,15 +1,14 @@
-﻿namespace FlyingRaijin.Bencode.BObject
+namespace FlyingRaijin.Bencode.BObject;
+
+public sealed class BInteger : BObject<long>
 {
-    public sealed class BInteger : BObject<long>
+    internal BInteger(IBObject parent, long value) : base(parent, value)
     {
-        internal BInteger(IBObject parent, long value) : base(parent, value)
-        {
 
-        }
+    }
 
-        public override string ToString()
-        {
-            return Value.ToString();
-        }
+    public override string ToString()
+    {
+        return Value.ToString();
     }
 }

@@ -1,9 +1,8 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal interface IMessage
 {
-    internal interface IMessage
-    {
-        MessageId MessageId { get; }
-    }
+    MessageId MessageId { get; }
+}
 
    
-}

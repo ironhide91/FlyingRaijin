@@ -1,7 +1,6 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal interface IPieceDictionaryLookup
 {
-    internal interface IPieceDictionaryLookup
-    {
-        bool TryGet(int pieceIndex, out PieceBlock block);
-    }
+    bool TryGet(int pieceIndex, out PieceBlock block);
 }

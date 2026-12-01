@@ -1,23 +1,22 @@
 ﻿using Microsoft.Extensions.ObjectPool;
 
-namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal sealed class RequestMessagePoolPolicy : IPooledObjectPolicy<RequestMessage>
 {
-    internal sealed class RequestMessagePoolPolicy : IPooledObjectPolicy<RequestMessage>
+    internal static readonly RequestMessagePoolPolicy Instance = new RequestMessagePoolPolicy();
+
+    public RequestMessage Create()
     {
-        internal static readonly RequestMessagePoolPolicy Instance = new RequestMessagePoolPolicy();
+        return new RequestMessage();
+    }
 
-        public RequestMessage Create()
-        {
-            return new RequestMessage();
-        }
+    public bool Return(RequestMessage obj)
+    {
+        obj.Index = default;
+        obj.Begin = default;
+        obj.Length = default;
 
-        public bool Return(RequestMessage obj)
-        {
-            obj.Index = default;
-            obj.Begin = default;
-            obj.Length = default;
-
-            return true;
-        }
+        return true;
     }
 }

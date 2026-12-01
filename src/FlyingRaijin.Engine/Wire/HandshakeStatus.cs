@@ -1,11 +1,10 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+enum HandshakeStatus
 {
-    enum HandshakeStatus
-    {
-        Uninitiated,
-        Initiated,
-        Success,
-        Failed,
-        Unknown
-    }
+    Uninitiated,
+    Initiated,
+    Success,
+    Failed,
+    Unknown
 }

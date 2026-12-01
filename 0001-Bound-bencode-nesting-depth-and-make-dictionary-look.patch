@@ -1,0 +1,148 @@
+From ff4f188d6a483bee40b74a7f07e6a6b4afcce3e9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 13:01:40 +0000
+Subject: [PATCH] Bound bencode nesting depth and make dictionary lookup
+ allocation-free
+
+- BencodeReader: cap list/dictionary nesting at MaxDepth (128). Recursive descent on
+  hostile input such as 100k '[' previously overflowed the stack, which .NET cannot catch.
+- BDictionary.TryGetValue: encode the key into a stack buffer instead of allocating a
+  byte[] per lookup.
+- Tests for depth limit boundary and long/missing key lookup.
+---
+ .../Bencode/BDictionary.cs                    |  4 ++-
+ .../Bencode/BencodeReader.cs                  | 18 ++++++++--
+ .../Bencode/Core/BencodeReaderTests.cs        | 33 ++++++++++++++++++-
+ 3 files changed, 51 insertions(+), 4 deletions(-)
+
+diff --git a/src/FlyingRaijin.Engine/Bencode/BDictionary.cs b/src/FlyingRaijin.Engine/Bencode/BDictionary.cs
+index f99d13f..8c5f5d3 100644
+--- a/src/FlyingRaijin.Engine/Bencode/BDictionary.cs
++++ b/src/FlyingRaijin.Engine/Bencode/BDictionary.cs
+@@ -20,7 +20,9 @@ public sealed class BDictionary : BValue, IReadOnlyCollection<KeyValuePair<BStri
+     public bool TryGetValue(string key, out BValue value)
+     {
+         if (key == null) { throw new ArgumentNullException(nameof(key)); }
+-        byte[] bytes = Encoding.UTF8.GetBytes(key);
++        int maxBytes = Encoding.UTF8.GetMaxByteCount(key.Length);
++        Span<byte> buffer = maxBytes <= 256 ? stackalloc byte[maxBytes] : new byte[maxBytes];
++        ReadOnlySpan<byte> bytes = buffer.Slice(0, Encoding.UTF8.GetBytes(key, buffer));
+         for (int i = 0; i < _entries.Count; i++)
+         {
+             if (_entries[i].Key.Bytes.Span.SequenceEqual(bytes))
+diff --git a/src/FlyingRaijin.Engine/Bencode/BencodeReader.cs b/src/FlyingRaijin.Engine/Bencode/BencodeReader.cs
+index 89f0f10..6e7c5e2 100644
+--- a/src/FlyingRaijin.Engine/Bencode/BencodeReader.cs
++++ b/src/FlyingRaijin.Engine/Bencode/BencodeReader.cs
+@@ -5,6 +5,9 @@ namespace FlyingRaijin.Bencode;
+ 
+ public static class BencodeReader
+ {
++    /// <summary>Maximum list/dictionary nesting; guards against stack overflow on hostile input.</summary>
++    public const int MaxDepth = 128;
++
+     public static BencodeDocument Parse(ReadOnlyMemory<byte> data)
+     {
+         if (data.Length == 0) { throw new BencodeParseException("Input is empty", 0); }
+@@ -43,6 +46,7 @@ public static class BencodeReader
+         public int Position { get; private set; }
+         public int InfoOffset { get; private set; } = -1;
+         public int InfoLength { get; private set; }
++        private int _depth;
+ 
+         public BValue ParseValue()
+         {
+@@ -104,7 +108,7 @@ public static class BencodeReader
+ 
+         private BList ParseList()
+         {
+-            Position++;
++            EnterContainer();
+             List<BValue> items = new List<BValue>();
+             while (true)
+             {
+@@ -112,6 +116,7 @@ public static class BencodeReader
+                 if (_data[Position] == (byte)'e')
+                 {
+                     Position++;
++                    _depth--;
+                     return new BList(items);
+                 }
+                 items.Add(ParseValue());
+@@ -120,7 +125,7 @@ public static class BencodeReader
+ 
+         private BDictionary ParseDictionary()
+         {
+-            Position++;
++            EnterContainer();
+             List<KeyValuePair<BString, BValue>> entries = new List<KeyValuePair<BString, BValue>>();
+             while (true)
+             {
+@@ -128,6 +133,7 @@ public static class BencodeReader
+                 if (_data[Position] == (byte)'e')
+                 {
+                     Position++;
++                    _depth--;
+                     return new BDictionary(entries);
+                 }
+                 if (_data[Position] < (byte)'0' || _data[Position] > (byte)'9') { throw Error("Dictionary key must be a byte string"); }
+@@ -144,6 +150,14 @@ public static class BencodeReader
+             }
+         }
+ 
++        // Consumes the opening 'l' or 'd' and tracks nesting depth.
++        private void EnterContainer()
++        {
++            if (_depth >= MaxDepth) { throw Error("Nesting is too deep"); }
++            _depth++;
++            Position++;
++        }
++
+         private BencodeParseException Error(string message)
+         {
+             return new BencodeParseException(message, Position);
+diff --git a/tests/FlyingRaijin.Test/Bencode/Core/BencodeReaderTests.cs b/tests/FlyingRaijin.Test/Bencode/Core/BencodeReaderTests.cs
+index c6e053a..d45bc5c 100644
+--- a/tests/FlyingRaijin.Test/Bencode/Core/BencodeReaderTests.cs
++++ b/tests/FlyingRaijin.Test/Bencode/Core/BencodeReaderTests.cs
+@@ -66,4 +66,35 @@ public class BencodeReaderTests
+         Assert.NotNull(error);
+         Assert.True(error.Offset >= 0);
+     }
+-}
+\ No newline at end of file
++
++    [Fact]
++    public void RejectsNestingBeyondMaxDepth()
++    {
++        byte[] tooDeep = new byte[(BencodeReader.MaxDepth + 1) * 2];
++        Array.Fill(tooDeep, (byte)'l', 0, BencodeReader.MaxDepth + 1);
++        Array.Fill(tooDeep, (byte)'e', BencodeReader.MaxDepth + 1, BencodeReader.MaxDepth + 1);
++
++        Assert.Throws<BencodeParseException>(() => BencodeReader.Parse(tooDeep));
++    }
++
++    [Fact]
++    public void AcceptsNestingAtMaxDepth()
++    {
++        byte[] atLimit = new byte[BencodeReader.MaxDepth * 2];
++        Array.Fill(atLimit, (byte)'l', 0, BencodeReader.MaxDepth);
++        Array.Fill(atLimit, (byte)'e', BencodeReader.MaxDepth, BencodeReader.MaxDepth);
++
++        Assert.IsType<BList>(BencodeReader.Parse(atLimit).Root);
++    }
++
++    [Fact]
++    public void DictionaryLookupHandlesLongAndMissingKeys()
++    {
++        string longKey = new string('k', 300);
++        BDictionary root = Assert.IsType<BDictionary>(
++            BencodeReader.Parse(Encoding.ASCII.GetBytes($"d300:{longKey}i7ee")).Root);
++
++        Assert.Equal(7L, Assert.IsType<BInteger>(root[longKey]).Value);
++        Assert.False(root.TryGetValue("missing", out _));
++    }
++}
+-- 
+2.43.0
+

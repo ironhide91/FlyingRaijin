@@ -1,7 +1,6 @@
-﻿namespace FlyingRaijin.Engine.Messages
-{
-    public class BeginCommand
-    {
+namespace FlyingRaijin.Engine.Messages;
 
-    }
+public class BeginCommand
+{
+
 }

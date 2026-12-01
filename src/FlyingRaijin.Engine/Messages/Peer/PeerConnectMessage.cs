@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Messages.Peer
+namespace FlyingRaijin.Engine.Messages.Peer;
+
+internal sealed class PeerConnectMessage
 {
-    internal sealed class PeerConnectMessage
+    internal static readonly PeerConnectMessage Instance = new PeerConnectMessage();
+
+    private PeerConnectMessage()
     {
-        internal static readonly PeerConnectMessage Instance = new PeerConnectMessage();
 
-        private PeerConnectMessage()
-        {
-
-        }
     }
 }

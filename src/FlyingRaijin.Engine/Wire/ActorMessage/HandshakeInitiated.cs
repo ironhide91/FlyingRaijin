@@ -1,12 +1,11 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal class HandshakeInitiated
 {
-    internal class HandshakeInitiated
+    internal static readonly HandshakeInitiated Instance = new HandshakeInitiated();
+
+    internal HandshakeInitiated()
     {
-        internal static readonly HandshakeInitiated Instance = new HandshakeInitiated();
 
-        internal HandshakeInitiated()
-        {
-
-        }
     }
 }

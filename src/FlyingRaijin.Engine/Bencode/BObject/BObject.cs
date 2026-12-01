@@ -1,19 +1,18 @@
-﻿namespace FlyingRaijin.Bencode.BObject
+namespace FlyingRaijin.Bencode.BObject;
+
+public class BObject<T> : IBObject<T>
 {
-    public class BObject<T> : IBObject<T>
+    protected BObject(IBObject p, T v)
     {
-        protected BObject(IBObject p, T v)
-        {
-            parent = p;
-             value = v;
-        }
-
-        private readonly IBObject parent;
-
-        private readonly T value;
-
-        public IBObject Parent => parent;
-
-        public T Value => value;
+        parent = p;
+         value = v;
     }
+
+    private readonly IBObject parent;
+
+    private readonly T value;
+
+    public IBObject Parent => parent;
+
+    public T Value => value;
 }

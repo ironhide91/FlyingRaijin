@@ -9,74 +9,73 @@ using System.Text;
 using System.Threading.Channels;
 using FlyingRaijin.Engine.Wire;
 
-namespace FlyingRaijin.Engine.Actors
+namespace FlyingRaijin.Engine.Actors;
+
+public class TorrentManagerActor : ReceiveActor
 {
-    public class TorrentManagerActor : ReceiveActor
+    private static readonly ReadOnlyMemory<byte> peerId = Encoding.UTF8.GetBytes("ABCDEFGHIJKLMNOPQR15");
+
+    public static Props Props(string path)
     {
-        private static readonly ReadOnlyMemory<byte> peerId = Encoding.UTF8.GetBytes("ABCDEFGHIJKLMNOPQR15");
+        return Akka.Actor.Props.Create(() => new TorrentManagerActor(path));
+    }
 
-        public static Props Props(string path)
-        {
-            return Akka.Actor.Props.Create(() => new TorrentManagerActor(path));
-        }
+    private readonly string torrentPath;
+    private readonly Channel<ReadOnlyMemory<byte>> channel;
+    private readonly HashSet<DnsEndPoint> peers = new HashSet<DnsEndPoint>(30);
 
-        private readonly string torrentPath;
-        private readonly Channel<ReadOnlyMemory<byte>> channel;
-        private readonly HashSet<DnsEndPoint> peers = new HashSet<DnsEndPoint>(30);
+    private MetaData torrent;
 
-        private MetaData torrent;
+    private IActorRef peerManager;
+    private IActorRef pieceWriter;
 
-        private IActorRef peerManager;
-        private IActorRef pieceWriter;
-
-        public TorrentManagerActor(string path)
-        {
-            torrentPath = path;
+    public TorrentManagerActor(string path)
+    {
+        torrentPath = path;
+        
+        channel = Channel.CreateUnbounded<ReadOnlyMemory<byte>>(
+            new UnboundedChannelOptions()
+            {
+                SingleReader = true,
+                SingleWriter = false
+            });
             
-            channel = Channel.CreateUnbounded<ReadOnlyMemory<byte>>(
-                new UnboundedChannelOptions()
-                {
-                    SingleReader = true,
-                    SingleWriter = false
-                });
-                
-               Receive<BeginCommand>(command => OnBeginCommand());
-                   Receive<FileRead>(message => OnFileRead(message));
-                   Receive<MetaData>(message => OnMetaData(message));
-            Receive<TrackerResponse>(message => OnTrackerResponse(message));
-        }
+           Receive<BeginCommand>(command => OnBeginCommand());
+               Receive<FileRead>(message => OnFileRead(message));
+               Receive<MetaData>(message => OnMetaData(message));
+        Receive<TrackerResponse>(message => OnTrackerResponse(message));
+    }
 
-        private void OnBeginCommand()
-        {
-            Context.ActorOf<FileReaderActor>().Tell(new FileReadCommand(torrentPath));
-        }
+    private void OnBeginCommand()
+    {
+        Context.ActorOf<FileReaderActor>().Tell(new FileReadCommand(torrentPath));
+    }
 
-        private void OnFileRead(FileRead message)
-        {
-            //Context.ActorOf<ParseActor>().Tell(message);
-        }
+    private void OnFileRead(FileRead message)
+    {
+        //Context.ActorOf<ParseActor>().Tell(message);
+    }
 
-        private void OnMetaData(MetaData message)
-        {
-            torrent = message;
+    private void OnMetaData(MetaData message)
+    {
+        torrent = message;
 
-            var trackerActor = Context.ActorOf(
-                TrackerActor.Props(
-                    message.AnnounceUrl,
-                    message.InfoHash.Hash.ToArray(),
-                    "ABCDEFGHIJKLMNOPQRST",
-                    "255.255.255.255",
-                    63499));
+        var trackerActor = Context.ActorOf(
+            TrackerActor.Props(
+                message.AnnounceUrl,
+                message.InfoHash.Hash.ToArray(),
+                "ABCDEFGHIJKLMNOPQRST",
+                "255.255.255.255",
+                63499));
 
-            peerManager = Context.ActorOf(PeerManagerActor.Props(peerId, torrent));
-            //pieceWriter = Context.ActorOf(GlobalPieceWriterActor.Props(channel.Reader));
+        peerManager = Context.ActorOf(PeerManagerActor.Props(peerId, torrent));
+        //pieceWriter = Context.ActorOf(GlobalPieceWriterActor.Props(channel.Reader));
 
-            trackerActor.Tell(new AnnounceCommand());
-        }
+        trackerActor.Tell(new AnnounceCommand());
+    }
 
-        private void OnTrackerResponse(TrackerResponse message)
-        {
-            peerManager.Tell(new NewPeers(message.Peers));
-        }
+    private void OnTrackerResponse(TrackerResponse message)
+    {
+        peerManager.Tell(new NewPeers(message.Peers));
     }
 }

@@ -1,11 +1,10 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal sealed class HaveMessage : IMessage
 {
-    internal sealed class HaveMessage : IMessage
-    {
-        public const long MessageLength = 4;
+    public const long MessageLength = 4;
 
-        public MessageId MessageId { get { return MessageId.Have; } }
+    public MessageId MessageId { get { return MessageId.Have; } }
 
-        public int Index { get; set; }
-    }
+    public int Index { get; set; }
 }

@@ -1,7 +1,6 @@
-﻿namespace FlyingRaijin.Engine.Wire
+namespace FlyingRaijin.Engine.Wire;
+
+internal interface IRecordMessage
 {
-    internal interface IRecordMessage
-    {
-        void Record(IMessage message);
-    }
+    void Record(IMessage message);
 }

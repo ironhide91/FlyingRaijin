@@ -1,9 +1,8 @@
-﻿namespace FlyingRaijin.Engine.Tracker
+namespace FlyingRaijin.Engine.Tracker;
+
+public enum EventType
 {
-    public enum EventType
-    {
-        Started,
-        Stopped,
-        Completed
-    }
+    Started,
+    Stopped,
+    Completed
 }
